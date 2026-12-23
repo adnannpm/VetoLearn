@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('administrative_audits', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('actor_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('event', 40);
+            $table->unsignedBigInteger('target_id');
+            $table->timestamp('created_at');
+            $table->index(['event', 'id']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('administrative_audits');
+    }
+};
